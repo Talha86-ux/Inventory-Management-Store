@@ -28,7 +28,7 @@
                 <td><%= product.title %></td>
                 <td><%= product.description %></td>
                 <td>
-                  <span class="qty-pill <%= "is-low" if low_stock?(product.quantity) %>"><%= product.quantity %></span>
+                  <span class="qty-pill <%= "is-low" if product.low_stock? %>"><%= product.quantity %></span>
                 </td>
                 <td><%= supplier_display_name(product.supplied_by) %></td>
                 <td>

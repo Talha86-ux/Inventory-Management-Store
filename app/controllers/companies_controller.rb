@@ -1,4 +1,6 @@
 class CompaniesController < ApplicationController
+  before_action :set_company, only: [:show, :edit, :update, :destroy]
+
   def index
     if current_user.role == "Admin"
       @companies = Company.all
@@ -8,7 +10,6 @@ class CompaniesController < ApplicationController
   end
 
   def show
-    @company = Company.find(params[:id])
   end
 
   def new
@@ -28,12 +29,10 @@ class CompaniesController < ApplicationController
   end
 
   def edit
-    @company = Company.find(params[:id])
     @managers = User.where(role: "Manager").order(:name)
   end
 
   def update
-    @company = Company.find(params[:id])
     if @company.update(company_params)
       redirect_to companies_path, notice: "Company was successfully updated."
     else
@@ -43,12 +42,15 @@ class CompaniesController < ApplicationController
   end
 
   def destroy
-    @company = Company.find(params[:id])
     @company.destroy
     redirect_to companies_path, notice: "Company was successfully deleted."
   end
 
   private
+
+  def set_company
+    @company = Company.find(params[:id])
+  end
 
   def company_params
     params.require(:company).permit(:name, :business_domain, :user_id, :assign_manager)

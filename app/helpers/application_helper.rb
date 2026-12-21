@@ -67,10 +67,6 @@ module ApplicationHelper
                }
   end
 
-  def low_stock?(quantity)
-    quantity.to_i <= 5
-  end
-
   private
 
   def nav_section_active?(section)
