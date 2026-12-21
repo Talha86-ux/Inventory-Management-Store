@@ -65,10 +65,71 @@ body.app-body {
   filter: invert(1);
 }
 
-.app-user-chip {
-  color: #c9d3e3;
-  font-size: 0.85rem;
-  padding: 0.35rem 0.75rem;
+.profile-menu-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+}
+
+.profile-menu-toggle::after {
+  margin-left: 0.15rem;
+}
+
+.profile-menu-label {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e5eaf5;
+  font-size: 0.9rem;
+}
+
+.profile-menu {
+  min-width: 220px;
+  border: 1px solid var(--ims-border);
+  box-shadow: var(--ims-shadow);
+  border-radius: 10px;
+  padding: 0.35rem 0;
+  margin-top: 0.5rem;
+}
+
+.profile-menu-meta {
+  line-height: 1.35;
+}
+
+.user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #4a5b73;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.user-avatar-fallback {
+  line-height: 1;
+}
+
+.profile-photo-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.profile-photo-preview {
+  border: 2px solid var(--ims-border);
+}
+
+.profile-photo-controls {
+  flex: 1 1 220px;
 }
 
 .app-main {

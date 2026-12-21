@@ -8,14 +8,9 @@
     <div class="collapse navbar-collapse" id="navbarResponsive">
       <ul class="navbar-nav ms-auto align-items-lg-center">
         <% if user_signed_in? %>
-          <li class="nav-item">
-            <span class="app-user-chip"><%= current_user.name.presence || current_user.email %> · <%= current_user.role %></span>
-          </li>
-
           <% if admin? %>
             <li class="nav-item"><%= link_to "Employees", root_path, class: nav_link_class(:employees) %></li>
             <li class="nav-item"><%= link_to "Add Manager", users_new_path, class: nav_link_class(:add_manager) %></li>
-            <li class="nav-item"><%= link_to "New Company", new_company_path, class: nav_link_class(:new_company) %></li>
             <li class="nav-item"><%= link_to "Companies", companies_path, class: nav_link_class(:companies) %></li>
           <% else %>
             <% if current_company %>
@@ -27,8 +22,30 @@
             <li class="nav-item"><%= link_to "Company Details", companies_path, class: nav_link_class(:companies) %></li>
           <% end %>
 
-          <li class="nav-item"><%= link_to "Edit Profile", edit_user_registration_path, class: nav_link_class(:profile) %></li>
-          <li class="nav-item"><%= link_to "Sign out", destroy_user_session_path, method: :delete, class: "nav-link" %></li>
+          <li class="nav-item dropdown ms-lg-2">
+            <a class="nav-link dropdown-toggle profile-menu-toggle <%= "active" if nav_section_active?(:profile) %>"
+               href="#"
+               id="profileMenu"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false"
+               aria-label="Account menu">
+              <%= user_avatar_tag(current_user, size: 34, class_name: "profile-menu-avatar") %>
+              <span class="profile-menu-label d-none d-lg-inline">
+                <%= current_user.name.presence || current_user.email %>
+              </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end profile-menu" aria-labelledby="profileMenu">
+              <li class="px-3 py-2 profile-menu-meta">
+                <div class="fw-semibold"><%= current_user.name.presence || "Account" %></div>
+                <div class="small text-muted"><%= current_user.email %></div>
+                <div class="small text-muted"><%= current_user.role %></div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><%= link_to "Edit Profile", edit_user_registration_path, class: "dropdown-item" %></li>
+              <li><%= link_to "Sign out", destroy_user_session_path, method: :delete, class: "dropdown-item" %></li>
+            </ul>
+          </li>
         <% else %>
           <li class="nav-item"><%= link_to "Sign Up", new_user_registration_path, class: nav_link_class(:sign_up) %></li>
           <li class="nav-item"><%= link_to "Sign In", new_user_session_path, class: nav_link_class(:sign_in) %></li>
