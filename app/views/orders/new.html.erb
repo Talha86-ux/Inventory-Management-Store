@@ -1,49 +1,27 @@
-<%if current_user.role== "Manager" %>
-  <h2 class="heading">  Add a new order</h2>
+<% if manager? %>
+  <div class="page-header">
+    <div>
+      <h1>New Order</h1>
+      <p>Create an invoice and add the products being sold.</p>
+    </div>
+    <%= link_to "Back", orders_path, class: "btn btn-outline-secondary" %>
+  </div>
 
-  <%= render "devise/shared/error_messages", resource: @order %>
-  <%#= form_with  model: @order do |f| %>
-<!--    <div class="form_style">-->
-<!--      <div class="col-10" style="margin: 0 auto">-->
-<!--        <div class="field mb-3">-->
-<!--          <%#= f.label :invoice_no, class:"form_text" %><br/>-->
-          <%#= f.number_field :invoice_no, min:'1', class:"form-control", required:true %>
-<!--        </div>-->
-<!--        <div class="field mb-3">-->
-<!--          <%#= f.label :invoice_date, class:"form_text" %><br/>-->
-          <%#= f.date_field :invoice_date, class:"form-control", required:true %>
-<!--        </div>-->
-<!--        <div class="field mb-3">-->
-<!--          <%#= f.label :Bill_to, class:"form_text" %><br/>-->
+  <% if @customers.blank? || @products.blank? %>
+    <div class="notice-banner">
+      Orders need at least one customer and one product.
+      <% if current_company && @customers.blank? %>
+        <%= link_to "Add a customer", new_company_customer_path(current_company) %>.
+      <% end %>
+      <% if current_company && @products.blank? %>
+        <%= link_to "Add a product", new_company_product_path(current_company) %>.
+      <% end %>
+    </div>
+  <% end %>
 
-          <%#= f.collection_select :customer_list, Customer.all, :id, :name, prompt: true, required:true %>
-<!--        </div>-->
-<!--        <div class="field mb-3">-->
-<!--          <%#= f.label :tax, class:"form_text" %><br/>-->
-          <%#= f.number_field :tax, min:'0', class:"form-control", required:true %>
-<!--        </div>-->
-
-<!--        <div class="field mb-3">-->
-          <%#s = Supplier.find_by(@supplier) %>
-          <%#= f.number_field :supplier_id, value: s.id, class:"form-control", type:"Hidden"%>
-<!--        </div>-->
-<!--        <fieldset>-->
-
-          <%#= f.fields_for :line_items do |form| %>
-            <%#= render 'line_items', f: form %>
-          <%# end %>
-          <%#= link_to "Add Products", f, :line_items %>
-          <%#= link_to_add_fields( 'add_fields' ,f, :line_items) %>
-<!--        </fieldset>-->
-<!--        <div class="actions" style="margin-bottom: 10px">-->
-          <%#= f.submit "Create", class:"btn btn-info" %>
-
-<!--        </div>-->
-<!--      </div>-->
-<!--    </div>-->
-
-  <%#end %>
-
-  <%= render 'form', order: @order %>
-
-<%end %>
+  <div class="form-panel form-panel-wide">
+    <%= render "form", order: @order %>
+  </div>
+<% else %>
+  <div class="notice-banner">Only managers can create orders.</div>
+<% end %>

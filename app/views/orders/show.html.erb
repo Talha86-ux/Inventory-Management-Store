@@ -1,2 +1,85 @@
-<h1>Orders#show</h1>
-<p>Find me in app/views/orders/show.html.erb</p>
+<%
+  subtotal = @order.line_items.sum { |item| item.price.to_d * item.quantity.to_i }
+  tax_amount = subtotal * (@order.tax.to_d / 100)
+  total = subtotal + tax_amount
+%>
+
+<div class="page-header">
+  <div>
+    <h1>Order #<%= @order.id %></h1>
+    <p>Invoice details and purchased products.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to "Back", orders_path, class: "btn btn-outline-secondary" %>
+    <% if manager? %>
+      <%= link_to "Edit", edit_order_path(@order), class: "btn btn-info" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="detail-card mb-3">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span>Customer</span>
+      <strong><%= customer_display_name(@order.customer_list) %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Invoice No</span>
+      <strong><%= @order.invoice_no.presence || "—" %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Invoice Date</span>
+      <strong><%= @order.invoice_date.presence || "—" %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Tax</span>
+      <strong><%= @order.tax.present? ? "#{@order.tax}%" : "—" %></strong>
+    </div>
+  </div>
+</div>
+
+<div class="content-card mb-3">
+  <% if @order.line_items.any? %>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th class="text-end">Line Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @order.line_items.each do |item| %>
+            <tr>
+              <td><%= line_item_product_label(item) %></td>
+              <td><%= number_to_currency(item.price, unit: "") %></td>
+              <td><%= item.quantity %></td>
+              <td class="text-end"><%= number_to_currency(item.price.to_d * item.quantity.to_i, unit: "") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state", title: "No line items", message: "This order does not have any products yet." %>
+  <% end %>
+</div>
+
+<div class="detail-card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span>Subtotal</span>
+      <strong><%= number_to_currency(subtotal, unit: "") %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Tax Amount</span>
+      <strong><%= number_to_currency(tax_amount, unit: "") %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Total</span>
+      <strong><%= number_to_currency(total, unit: "") %></strong>
+    </div>
+  </div>
+</div>

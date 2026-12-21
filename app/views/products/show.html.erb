@@ -1,2 +1,7 @@
-<h1>Products#show</h1>
-<p>Find me in app/views/products/show.html.erb</p>
+<div class="page-header">
+  <div>
+    <h1><%= @product&.title || "Product" %></h1>
+    <p>Product details</p>
+  </div>
+  <%= link_to "Back", company_products_path(@company), class: "btn btn-outline-secondary" %>
+</div>

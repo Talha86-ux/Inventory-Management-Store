@@ -1,6 +1,11 @@
-<h1>Editing Customer</h1>
+<div class="page-header">
+  <div>
+    <h1>Edit Customer</h1>
+    <p>Update customer details for <%= @customer.name %>.</p>
+  </div>
+  <%= link_to "Back", company_customers_path(@company), class: "btn btn-outline-secondary" %>
+</div>
 
-<%= render 'form', customer: @customer %>
-
-<!--<%#= link_to 'Show', @customer %> |-->
-<%= link_to 'Back', company_customers_path %>
+<div class="form-panel">
+  <%= render "form", customer: @customer %>
+</div>

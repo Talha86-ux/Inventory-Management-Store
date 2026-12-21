@@ -1,55 +1,82 @@
-<%if user_signed_in? %>
-  <h2><%= current_user.name %></h2>
- <%if current_user.role=="Admin" %>
+<div class="page-header">
+  <div>
+    <h1>Welcome, <%= current_user.name.presence || current_user.email %></h1>
+    <p><%= admin? ? "Manage registered employees and keep company access up to date." : "Your account overview and assigned role." %></p>
+  </div>
+  <% if admin? %>
+    <div class="page-actions">
+      <%= link_to "Add Manager", users_new_path, class: "btn btn-info" %>
+    </div>
+  <% end %>
+</div>
 
+<% if manager? && current_company.blank? %>
+  <div class="notice-banner">
+    No company is assigned to your account yet. Ask an admin to assign you before managing customers, suppliers, products, or orders.
+  </div>
+<% end %>
 
-    <h1 class="heading">Registered Employees</h1>
-    <table class="table table-striped table-hover space">
-      <thead class="thead-light">
-      <th>Name</th>
-      <th>Email</th>
-      <th>Role</th>
-      <th>Edit</th>
-
-      </thead>
-      <tbody>
-      <%@users.each do |user| %>
-        <tr>
-
-
-            <td><%=user.name %></td>
-            <td><%=user.email %></td>
-            <td><%=user.role %></td>
-            <td><%= link_to 'Edit User', edit_users_edit_path(id: user.id)%></td>
-          <td><%= link_to 'delete',
-                          { controller: "users", action: "destroy", id: user.id },
-                          data: { confirm: 'Are you sure?' },
-                          method: :delete, class:"icon_color" %>
-          </td>
-         <%end %>
-         </tr>
-      </tbody>
-    </table>
-
-    <%else %>
-    <table class="table table-striped table-hover space">
-      <thead class="thead-light">
-      <th>Name</th>
-      <th>Email</th>
-      <th>Role</th>
-
-
-      </thead>
-      <tbody>
-      <tr>
-        <td><%= current_user.name %></td>
-        <td><%= current_user.email %></td>
-        <td><%= current_user.role %></td>
-      </tr>
-      </tbody>
-    </table>
-      <%end %>
-  <%else %>
-  <h3>You need to sign in!</h3>
-
-<%end %>
+<% if admin? %>
+  <div class="content-card">
+    <% if @users.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @users.each do |user| %>
+              <tr>
+                <td><%= user.name %></td>
+                <td><%= user.email %></td>
+                <td><span class="role-pill"><%= user.role.presence || "—" %></span></td>
+                <td>
+                  <div class="table-actions">
+                    <%= link_to "Edit", edit_users_edit_path(id: user.id), class: "btn btn-sm btn-outline-secondary" %>
+                    <% unless user == current_user %>
+                      <%= delete_button(users_delete_path(id: user.id), name: user.name.presence || user.email) %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <%= render "shared/empty_state", title: "No employees yet", message: "Add a manager to start assigning companies.", action_label: "Add Manager", action_path: users_new_path %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="detail-card">
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span>Name</span>
+        <strong><%= current_user.name %></strong>
+      </div>
+      <div class="detail-item">
+        <span>Email</span>
+        <strong><%= current_user.email %></strong>
+      </div>
+      <div class="detail-item">
+        <span>Role</span>
+        <strong><%= current_user.role %></strong>
+      </div>
+      <div class="detail-item">
+        <span>Company</span>
+        <strong><%= current_company&.name || "Not assigned" %></strong>
+      </div>
+    </div>
+    <div class="page-actions">
+      <%= link_to "Edit Profile", edit_user_registration_path, class: "btn btn-outline-secondary" %>
+      <% if current_company %>
+        <%= link_to "View Products", company_products_path(current_company), class: "btn btn-info" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

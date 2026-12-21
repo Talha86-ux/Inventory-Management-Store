@@ -1,2 +1,33 @@
-<h1>Companies#show</h1>
-<p>Find me in app/views/companies/show.html.erb</p>
+<div class="page-header">
+  <div>
+    <h1><%= @company.name %></h1>
+    <p>Company profile and assignment details.</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to "Back", companies_path, class: "btn btn-outline-secondary" %>
+    <% if admin? %>
+      <%= link_to "Edit", edit_company_path(@company), class: "btn btn-info" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="detail-card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span>Business Domain</span>
+      <strong><%= @company.business_domain.presence || "—" %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Assigned Manager</span>
+      <strong><%= manager_display_name(@company.assign_manager) %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Customers</span>
+      <strong><%= @company.customers.count %></strong>
+    </div>
+    <div class="detail-item">
+      <span>Suppliers</span>
+      <strong><%= @company.suppliers.count %></strong>
+    </div>
+  </div>
+</div>

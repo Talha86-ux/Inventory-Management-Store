@@ -1,0 +1,10 @@
+<% if resource.present? && resource.errors.any? %>
+  <div class="alert alert-danger" id="error_explanation">
+    <strong><%= pluralize(resource.errors.count, "error") %> prevented this form from being saved:</strong>
+    <ul class="mb-0 mt-2">
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

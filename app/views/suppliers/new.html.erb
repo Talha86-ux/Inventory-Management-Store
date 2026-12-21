@@ -1,5 +1,11 @@
-<h1>New Supplier</h1>
+<div class="page-header">
+  <div>
+    <h1>New Supplier</h1>
+    <p>Add a supplier for <%= @company.name %>.</p>
+  </div>
+  <%= link_to "Back", company_suppliers_path(@company), class: "btn btn-outline-secondary" %>
+</div>
 
-<%= render 'form', supplier: @supplier %>
-
-<%= link_to 'Back', company_suppliers_path %>
+<div class="form-panel">
+  <%= render "form", supplier: @supplier %>
+</div>

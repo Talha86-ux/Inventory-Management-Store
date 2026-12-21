@@ -1,33 +1,38 @@
-<nav class="navbar  navbar-expand-lg text-uppercase fixed-top  layouts text-white" id="mainNav">
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar fixed-top" id="mainNav">
   <div class="container">
-
-    <%=link_to 'Inventory Management System', root_path, class:"navbar-brand layouts clr" %>
-    <button class="navbar-toggler  font-weight-bold layouts  rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-      Menu
-      <i class="fas fa-bars"></i>
+    <%= link_to "Inventory Management System", root_path, class: "navbar-brand" %>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarResponsive">
-      <ul class="navbar-nav ms-auto layouts">
-        <%if user_signed_in? %>
-          <%if current_user.role=="Admin" %>
-            <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Add New Manager',users_new_path, class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
-            <li class="nav-item mx-0 mx-lg-1"><%=link_to 'New Company',new_company_path,  class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <span class="app-user-chip"><%= current_user.name.presence || current_user.email %> · <%= current_user.role %></span>
+          </li>
 
+          <% if admin? %>
+            <li class="nav-item"><%= link_to "Employees", root_path, class: nav_link_class(:employees) %></li>
+            <li class="nav-item"><%= link_to "Add Manager", users_new_path, class: nav_link_class(:add_manager) %></li>
+            <li class="nav-item"><%= link_to "New Company", new_company_path, class: nav_link_class(:new_company) %></li>
+            <li class="nav-item"><%= link_to "Companies", companies_path, class: nav_link_class(:companies) %></li>
+          <% else %>
+            <% if current_company %>
+              <li class="nav-item"><%= link_to "Customers", company_customers_path(current_company), class: nav_link_class(:customers) %></li>
+              <li class="nav-item"><%= link_to "Suppliers", company_suppliers_path(current_company), class: nav_link_class(:suppliers) %></li>
+              <li class="nav-item"><%= link_to "Products", company_products_path(current_company), class: nav_link_class(:products) %></li>
+              <li class="nav-item"><%= link_to "Orders", orders_path, class: nav_link_class(:orders) %></li>
+            <% end %>
+            <li class="nav-item"><%= link_to "Company Details", companies_path, class: nav_link_class(:companies) %></li>
+          <% end %>
 
-          <%else %>
-          <%c = Company.where(assign_manager: current_user.id).first %>
-            <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Customers',"/companies/#{c.id}/customers" , class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
-            <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Suppliers',"/companies/#{c.id}/suppliers",  class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
-            <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Products',"/companies/#{c.id}/products",  class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
-            <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Orders',orders_path,  class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
-          <%end %>
-          <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Edit Profile', edit_user_registration_path, class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
-          <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Company Details', companies_path,  class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr"%></li>
-          <li class="nav-item mx-0 mx-lg-1"><%=link_to 'Sign out', destroy_user_session_path,class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr" , :method => :delete %></li>
-        <%else %>
-          <li class="nav-item mx-0 mx-lg-1"><%= link_to 'Sign Up ',new_user_registration_path, class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr" %></li>
-          <li class="nav-item mx-0 mx-lg-1"><%= link_to 'Sign In ',user_session_path, class:"nav-link py-3 px-0 px-lg-3 rounded layouts clr" %></li>
-        <%end %>
+          <li class="nav-item"><%= link_to "Edit Profile", edit_user_registration_path, class: nav_link_class(:profile) %></li>
+          <li class="nav-item"><%= link_to "Sign out", destroy_user_session_path, method: :delete, class: "nav-link" %></li>
+        <% else %>
+          <li class="nav-item"><%= link_to "Sign Up", new_user_registration_path, class: nav_link_class(:sign_up) %></li>
+          <li class="nav-item"><%= link_to "Sign In", new_user_session_path, class: nav_link_class(:sign_in) %></li>
+        <% end %>
       </ul>
     </div>
   </div>

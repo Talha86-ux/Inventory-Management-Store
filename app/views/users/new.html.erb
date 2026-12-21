@@ -1,49 +1,47 @@
-<%if user_signed_in?  %>
-  <%if current_user.role== "Admin" %>
-    <h2 class="heading">Add a new Employee</h2>
+<% if admin? %>
+  <div class="page-header">
+    <div>
+      <h1>Add Manager</h1>
+      <p>Create a manager account that can later be assigned to a company.</p>
+    </div>
+    <%= link_to "Back", root_path, class: "btn btn-outline-secondary" %>
+  </div>
 
-
-    <%= form_for  @user, url: users_new_path do |f| %>
-      <div class="form_style">
-        <div class="col-10" style="margin: 0 auto">
-          <div class="field mb-3">
-            <%= f.label :name %><br/>
-            <%= f.text_field :name, class:"form-control", required:true %>
-          </div>
-
-          <div class="field mb-3">
-            <%= f.label :email %><br/>
-            <%= f.email_field :email, autofocus: true, autocomplete: "email", class:"form-control", required:true %>
-          </div>
-
-          <div class="field mb-3">
-            <%= f.label :role %><br/>
-
-            <%= f.radio_button :role, 'Manager' %> Manager
-          </div>
-          <div class="field mb-3">
-            <%= f.label :password %>
-            <% if @minimum_password_length %>
-              <em>(<%= @minimum_password_length %> characters minimum)</em>
-            <% end %><br />
-            <%= f.password_field :password, autocomplete: "new-password", class:"form-control" %>
-          </div>
-
-          <div class="field mb-3">
-            <%= f.label :password_confirmation %><br />
-            <%= f.password_field :password_confirmation, autocomplete: "new-password", class:"form-control" %>
-          </div>
-          <div class="field mb-3">
-
-
-            <%#= f.collection_select :manager_id, User.where(role:"Manager"), :id, :name, prompt: true, required:true %>
-          </div>
-          <div class="actions" style="margin-bottom: 10px">
-            <%= f.submit "Add", class:"btn btn-info" %>
-          </div>
+  <div class="form-panel">
+    <%= render "shared/errors", resource: @user %>
+    <%= form_for @user, url: users_new_path do |f| %>
+      <div class="mb-3">
+        <%= f.label :name, class: "form-label" %>
+        <%= f.text_field :name, class: "form-control", required: true, autofocus: true %>
+      </div>
+      <div class="mb-3">
+        <%= f.label :email, class: "form-label" %>
+        <%= f.email_field :email, autocomplete: "email", class: "form-control", required: true %>
+      </div>
+      <div class="mb-3">
+        <%= f.label :role, class: "form-label d-block" %>
+        <div class="form-check">
+          <%= f.radio_button :role, "Manager", class: "form-check-input", checked: true %>
+          <%= f.label :role_manager, "Manager", class: "form-check-label" %>
         </div>
       </div>
+      <div class="mb-3">
+        <%= f.label :password, class: "form-label" %>
+        <% if @minimum_password_length %>
+          <div class="form-text-hint mb-1"><%= @minimum_password_length %> characters minimum</div>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "form-control", required: true %>
+      </div>
+      <div class="mb-3">
+        <%= f.label :password_confirmation, class: "form-label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", required: true %>
+      </div>
+      <div class="form-actions">
+        <%= f.submit "Add Manager", class: "btn btn-info" %>
+        <%= link_to "Cancel", root_path, class: "btn btn-outline-secondary" %>
+      </div>
     <% end %>
-
-  <%end %>
-<%end %>
+  </div>
+<% else %>
+  <div class="notice-banner">Only admins can add managers.</div>
+<% end %>
