@@ -1,2 +1,15 @@
-<h1>Orders#edit</h1>
-<p>Find me in app/views/orders/edit.html.erb</p>
+<% if manager? %>
+  <div class="page-header">
+    <div>
+      <h1>Edit Order</h1>
+      <p>Update invoice details and line items.</p>
+    </div>
+    <%= link_to "Back", order_path(@order), class: "btn btn-outline-secondary" %>
+  </div>
+
+  <div class="form-panel form-panel-wide">
+    <%= render "form", order: @order %>
+  </div>
+<% else %>
+  <div class="notice-banner">Only managers can edit orders.</div>
+<% end %>

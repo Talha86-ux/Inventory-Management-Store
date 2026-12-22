@@ -1,8 +1,8 @@
 class UsersController < ApplicationController
-  before_action :action_params, only: [:show, :edit, :destroy]
+  before_action :set_user, only: [:show, :edit, :destroy]
 
   def index
-    @users = User.all
+    @users = User.all.order(:name)
   end
 
   def show
@@ -13,13 +13,11 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.new
     @user = User.new(user_params)
 
     if @user.save
-      redirect_to root_path
+      redirect_to root_path, notice: "Manager was successfully added."
     else
-      flash[:notice] = 'cancel'
       render :new
     end
   end
@@ -28,25 +26,28 @@ class UsersController < ApplicationController
   end
 
   def update
-    @user = User.find_by(id: params[:id])
-    if @user.update(user_params)
-
-      redirect_to root_path
-    else
+    @user = User.find_by(id: params[:id].presence || params.dig(:user, :id))
+    if @user&.update(user_params)
+      redirect_to root_path, notice: "User was successfully updated."
+    elsif @user
       render :edit
+    else
+      redirect_to root_path, alert: "User could not be found."
     end
   end
 
   def destroy
-    #@user = User.find_by(id: params[:id])
     @user.destroy
-    redirect_to root_path
+    redirect_to root_path, notice: "User was successfully deleted."
   end
+
   private
-  def action_params
+
+  def set_user
     @user = User.find(params[:id])
   end
+
   def user_params
-    params.require(:user).permit(:name, :email, :role, :id, :password)
+    params.require(:user).permit(:name, :email, :role, :id, :password, :password_confirmation)
   end
 end

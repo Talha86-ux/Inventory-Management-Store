@@ -1,2 +1,16 @@
-<h1>Users#show</h1>
-<p>Find me in app/views/users/show.html.erb</p>
+<div class="page-header">
+  <div>
+    <h1><%= @user.name %></h1>
+    <p><%= @user.email %></p>
+  </div>
+  <%= link_to "Back", root_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="detail-card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span>Role</span>
+      <strong><%= @user.role %></strong>
+    </div>
+  </div>
+</div>

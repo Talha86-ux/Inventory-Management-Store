@@ -1,0 +1,7 @@
+<% flash.each do |type, message| %>
+  <% next if message.blank? %>
+  <div class="alert <%= flash_alert_class(type) %> alert-dismissible fade show alert-auto-dismiss" role="alert">
+    <%= Array(message).join(", ") %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>

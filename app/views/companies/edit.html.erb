@@ -1,2 +1,15 @@
-<h1>Companies#edit</h1>
-<p>Find me in app/views/companies/edit.html.erb</p>
+<% if admin? %>
+  <div class="page-header">
+    <div>
+      <h1>Edit Company</h1>
+      <p>Update company details and manager assignment.</p>
+    </div>
+    <%= link_to "Back", companies_path, class: "btn btn-outline-secondary" %>
+  </div>
+
+  <div class="form-panel">
+    <%= render "form", company: @company %>
+  </div>
+<% else %>
+  <div class="notice-banner">Only admins can edit companies.</div>
+<% end %>

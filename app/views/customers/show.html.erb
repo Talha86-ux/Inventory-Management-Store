@@ -1,14 +1,19 @@
-<p id="notice"><%= notice %></p>
+<div class="page-header">
+  <div>
+    <h1><%= @customer.name %></h1>
+    <p>Customer details</p>
+  </div>
+  <div class="page-actions">
+    <%= link_to "Back", company_customers_path(@company), class: "btn btn-outline-secondary" %>
+    <%= link_to "Edit", edit_company_customer_path(@company, @customer), class: "btn btn-info" %>
+  </div>
+</div>
 
-<p>
-  <strong>Name:</strong>
-  <%= @customer.name %>
-</p>
-
-<p>
-  <strong>Cnic:</strong>
-  <%= @customer.cnic %>
-</p>
-
-<%= link_to 'Edit', edit_customer_path(@customer) %> |
-<%= link_to 'Back', customers_path %>
+<div class="detail-card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span>CNIC</span>
+      <strong><%= @customer.cnic %></strong>
+    </div>
+  </div>
+</div>

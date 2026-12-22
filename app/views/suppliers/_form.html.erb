@@ -1,32 +1,15 @@
-<%= form_with model:@supplier ,url: company_suppliers_path do |form| %>
-  <% if supplier.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(supplier.errors.count, "error") %> prohibited this supplier from being saved:</h2>
-
-      <ul>
-        <% supplier.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <div class="field">
-    <%= form.label :name %>
-    <%= form.text_field :name %>
+<%= render "shared/errors", resource: supplier %>
+<%= form_with model: [@company, supplier], local: true do |form| %>
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", required: true, autofocus: true %>
   </div>
-
-  <div class="field">
-    <%= form.label :cnic %>
-    <%= form.text_field :cnic %>
+  <div class="mb-3">
+    <%= form.label :cnic, "CNIC", class: "form-label" %>
+    <%= form.text_field :cnic, class: "form-control", required: true %>
   </div>
-<!--  <div class="field">-->
-    <%#= form.label :company_id %>
-    <%#c = Company.find_by(assign_manager: current_user.id), type :"Hidden" %>
-
-    <%#= form.number_field :company_id, value: c.id %>
-<!--  </div>-->
-  <div class="actions">
-    <%= form.submit %>
+  <div class="form-actions">
+    <%= form.submit supplier.persisted? ? "Update Supplier" : "Create Supplier", class: "btn btn-info" %>
+    <%= link_to "Cancel", company_suppliers_path(@company), class: "btn btn-outline-secondary" %>
   </div>
 <% end %>

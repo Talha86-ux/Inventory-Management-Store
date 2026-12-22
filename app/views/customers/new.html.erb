@@ -1,5 +1,11 @@
-<h1>New Customer</h1>
+<div class="page-header">
+  <div>
+    <h1>New Customer</h1>
+    <p>Add a customer for <%= @company.name %>.</p>
+  </div>
+  <%= link_to "Back", company_customers_path(@company), class: "btn btn-outline-secondary" %>
+</div>
 
-<%= render 'form', customer: @customer %>
-
-<%= link_to 'Back', company_customers_path %>
+<div class="form-panel">
+  <%= render "form", customer: @customer %>
+</div>

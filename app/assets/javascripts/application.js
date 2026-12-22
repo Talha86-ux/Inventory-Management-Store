@@ -10,14 +10,9 @@
 // Read Sprockets README (https://github.com/rails/sprockets#sprockets-directives) for details
 // about supported directives.
 //
+//= require jquery
 //= require rails-ujs
 //= require activestorage
 //= require turbolinks
-//= require_tree .
 //= require cocoon
-
-function saySomething(){
-    let msg = 'Welcome User';
-    console.log(msg);
-}
-saySomething();
+//= require_tree .

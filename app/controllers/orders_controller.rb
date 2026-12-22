@@ -1,46 +1,59 @@
 class OrdersController < ApplicationController
-  skip_before_action :verify_authenticity_token, :only => [:create,:inquire_enterprise]
+  skip_before_action :verify_authenticity_token, only: [:create, :inquire_enterprise]
 
-  before_action :action_params, only:[:edit, :update, :destroy]
+  before_action :set_order, only: [:show, :edit, :update, :destroy]
+  before_action :prepare_order_form, only: [:new, :create, :edit, :update]
+
   def index
-    @orders = Order.all
-
+    @orders = Order.all.order(created_at: :desc)
   end
 
   def show
   end
 
   def new
-    @order = Order.new
+    @order = Order.new(invoice_date: Date.current)
     @order.line_items.build
   end
 
   def create
-    @order = Order.new (order_params)
+    @order = Order.new(order_params)
     if @order.save
-      redirect_to orders_path
+      redirect_to order_path(@order), notice: "Order was successfully created."
     else
-      flash[:notice] = @order.errors.full_messages
+      @order.line_items.build if @order.line_items.empty?
       render :new
     end
-
   end
 
   def edit
-    @order.line_items.build
+    @order.line_items.build if @order.line_items.empty?
   end
 
   def update
+    if @order.update(order_params)
+      redirect_to order_path(@order), notice: "Order was successfully updated."
+    else
+      render :edit
+    end
   end
 
   def destroy
     @order.destroy
-    redirect_to orders_path
+    redirect_to orders_path, notice: "Order was successfully deleted."
   end
+
   private
-  def action_params
+
+  def set_order
     @order = Order.find(params[:id])
   end
+
+  def prepare_order_form
+    @customers = current_company ? current_company.customers.order(:name) : Customer.order(:name)
+    @products = Product.order(:title)
+  end
+
   def order_params
     params.require(:order).permit(:company_name, :customer_id, :customer_list, :invoice_no, :invoice_date, :tax, line_items_attributes: [:price, :quantity, :total_price, :order_id, :product_id, :product, :id, :_destroy])
   end

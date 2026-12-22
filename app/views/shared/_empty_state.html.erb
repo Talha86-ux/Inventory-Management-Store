@@ -1,0 +1,7 @@
+<div class="empty-state">
+  <h2><%= title %></h2>
+  <p><%= message %></p>
+  <% if local_assigns[:action_path].present? %>
+    <%= link_to action_label, action_path, class: "btn btn-info" %>
+  <% end %>
+</div>
