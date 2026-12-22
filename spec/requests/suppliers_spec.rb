@@ -26,7 +26,7 @@ RSpec.describe "Suppliers", type: :request do
   it "creates a supplier" do
     expect do
       post company_suppliers_path(company), params: {
-        supplier: { name: "Acme Supply", cnic: "4210112345671" }
+        supplier: { name: "Acme Supply", email: "acme@example.com", cnic: "4210112345671" }
       }
     end.to change(Supplier, :count).by(1)
 
@@ -37,7 +37,7 @@ RSpec.describe "Suppliers", type: :request do
     supplier = create(:supplier, company: company, name: "Old Supplier")
 
     patch company_supplier_path(company, supplier), params: {
-      supplier: { name: "New Supplier Name", cnic: supplier.cnic }
+      supplier: { name: "New Supplier Name", email: supplier.email, cnic: supplier.cnic }
     }
 
     expect(response).to redirect_to(company_suppliers_path(company))

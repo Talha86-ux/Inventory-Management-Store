@@ -61,6 +61,6 @@ class CustomersController < ApplicationController
   end
 
   def customer_params
-    params.require(:customer).permit(:name, :cnic)
+    params.require(:customer).permit(:name, :email, :cnic)
   end
 end

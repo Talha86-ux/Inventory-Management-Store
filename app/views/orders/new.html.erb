@@ -7,13 +7,10 @@
     <%= link_to "Back", orders_path, class: "btn btn-outline-secondary" %>
   </div>
 
-  <% if @customers.blank? || @products.blank? %>
+  <% if @products.blank? %>
     <div class="notice-banner">
-      Orders need at least one customer and one product.
-      <% if current_company && @customers.blank? %>
-        <%= link_to "Add a customer", new_company_customer_path(current_company) %>.
-      <% end %>
-      <% if current_company && @products.blank? %>
+      Orders need at least one product.
+      <% if current_company %>
         <%= link_to "Add a product", new_company_product_path(current_company) %>.
       <% end %>
     </div>

@@ -3,7 +3,7 @@ FactoryBot.define do
     sequence(:invoice_no) { |n| 1000 + n }
     invoice_date { Date.current }
     tax { 5 }
-    customer_list { create(:customer).id }
+    association :customer
 
     trait :with_line_item do
       after(:create) do |order|

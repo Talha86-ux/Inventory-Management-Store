@@ -1,11 +1,13 @@
 class OrdersController < ApplicationController
+  include PartyAssignment
+
   skip_before_action :verify_authenticity_token, only: [:create, :inquire_enterprise]
 
   before_action :set_order, only: [:show, :edit, :update, :destroy]
   before_action :prepare_order_form, only: [:new, :create, :edit, :update]
 
   def index
-    @orders = Order.all.order(created_at: :desc)
+    @orders = Order.includes(:customer).order(created_at: :desc)
   end
 
   def show
@@ -18,7 +20,9 @@ class OrdersController < ApplicationController
 
   def create
     @order = Order.new(order_params)
-    if @order.save
+    assign_order_customer
+
+    if @order.errors.empty? && @order.save
       redirect_to order_path(@order), notice: "Order was successfully created."
     else
       @order.line_items.build if @order.line_items.empty?
@@ -27,13 +31,18 @@ class OrdersController < ApplicationController
   end
 
   def edit
+    @order.load_customer_details
     @order.line_items.build if @order.line_items.empty?
   end
 
   def update
-    if @order.update(order_params)
+    @order.assign_attributes(order_params)
+    assign_order_customer
+
+    if @order.errors.empty? && @order.save
       redirect_to order_path(@order), notice: "Order was successfully updated."
     else
+      @order.line_items.build if @order.line_items.empty?
       render :edit
     end
   end
@@ -50,11 +59,30 @@ class OrdersController < ApplicationController
   end
 
   def prepare_order_form
-    @customers = current_company ? current_company.customers.order(:name) : Customer.order(:name)
     @products = Product.order(:title)
   end
 
+  def assign_order_customer
+    assign_registered_party(
+      @order,
+      company: current_company,
+      party_class: Customer,
+      name: @order.customer_name,
+      email: @order.customer_email,
+      cnic: @order.customer_cnic,
+      error_prefix: "customer"
+    ) { |customer| @order.customer = customer }
+  end
+
   def order_params
-    params.require(:order).permit(:company_name, :customer_id, :customer_list, :invoice_no, :invoice_date, :tax, line_items_attributes: [:price, :quantity, :total_price, :order_id, :product_id, :product, :id, :_destroy])
+    params.require(:order).permit(
+      :invoice_no,
+      :invoice_date,
+      :tax,
+      :customer_name,
+      :customer_email,
+      :customer_cnic,
+      line_items_attributes: [:price, :quantity, :total_price, :order_id, :product_id, :product, :id, :_destroy]
+    )
   end
 end

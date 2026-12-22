@@ -15,6 +15,7 @@
         <thead>
           <tr>
             <th>Name</th>
+            <th>Email</th>
             <th>CNIC</th>
             <th class="text-end">Actions</th>
           </tr>
@@ -23,6 +24,7 @@
           <% @suppliers.each do |supplier| %>
             <tr>
               <td><%= supplier.name %></td>
+              <td><%= supplier.email.presence || "—" %></td>
               <td><%= supplier.cnic %></td>
               <td>
                 <div class="table-actions">
@@ -36,6 +38,6 @@
       </table>
     </div>
   <% else %>
-    <%= render "shared/empty_state", title: "No suppliers yet", message: "Add a supplier before creating products." %>
+    <%= render "shared/empty_state", title: "No suppliers yet", message: "Suppliers appear here when you add inventory, or you can add one directly." %>
   <% end %>
 </div>

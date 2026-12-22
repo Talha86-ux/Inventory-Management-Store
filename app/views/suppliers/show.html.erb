@@ -12,6 +12,10 @@
 <div class="detail-card">
   <div class="detail-grid">
     <div class="detail-item">
+      <span>Email</span>
+      <strong><%= @supplier.email.presence || "—" %></strong>
+    </div>
+    <div class="detail-item">
       <span>CNIC</span>
       <strong><%= @supplier.cnic %></strong>
     </div>

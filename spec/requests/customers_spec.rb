@@ -26,7 +26,7 @@ RSpec.describe "Customers", type: :request do
   it "creates a customer" do
     expect do
       post company_customers_path(company), params: {
-        customer: { name: "Sara Buyer", cnic: "3520212345671" }
+        customer: { name: "Sara Buyer", email: "sara@example.com", cnic: "3520212345671" }
       }
     end.to change(Customer, :count).by(1)
 
@@ -37,7 +37,7 @@ RSpec.describe "Customers", type: :request do
     customer = create(:customer, company: company, name: "Old Name")
 
     patch company_customer_path(company, customer), params: {
-      customer: { name: "New Name", cnic: customer.cnic }
+      customer: { name: "New Name", email: customer.email, cnic: customer.cnic }
     }
 
     expect(response).to redirect_to(company_customers_path(company))

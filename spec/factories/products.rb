@@ -4,6 +4,5 @@ FactoryBot.define do
     description { "Sample product description" }
     quantity { 10 }
     association :supplier
-    supplied_by { supplier.id }
   end
 end

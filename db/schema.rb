@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_03_21_193000) do
+ActiveRecord::Schema.define(version: 2026_12_23_030000) do
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -49,6 +49,8 @@ ActiveRecord::Schema.define(version: 2026_03_21_193000) do
     t.integer "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "email"
+    t.index ["company_id", "cnic"], name: "index_customers_on_company_id_and_cnic", unique: true
     t.index ["company_id"], name: "index_customers_on_company_id"
   end
 
@@ -95,6 +97,8 @@ ActiveRecord::Schema.define(version: 2026_03_21_193000) do
     t.integer "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "email"
+    t.index ["company_id", "cnic"], name: "index_suppliers_on_company_id_and_cnic", unique: true
     t.index ["company_id"], name: "index_suppliers_on_company_id"
   end
 

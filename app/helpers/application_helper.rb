@@ -36,16 +36,12 @@ module ApplicationHelper
     User.find_by(id: manager_id)&.name || "Not assigned"
   end
 
-  def supplier_display_name(supplied_by)
-    return "—" if supplied_by.blank?
-
-    Supplier.find_by(id: supplied_by)&.name || supplied_by.to_s
+  def supplier_display_name(product)
+    product.supplier&.name.presence || "—"
   end
 
-  def customer_display_name(customer_ref)
-    return "—" if customer_ref.blank?
-
-    Customer.find_by(id: customer_ref)&.name || "Unknown"
+  def customer_display_name(order)
+    order.customer&.name.presence || "—"
   end
 
   def line_item_product_label(line_item)

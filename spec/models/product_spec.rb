@@ -16,11 +16,11 @@ RSpec.describe Product, type: :model do
   end
 
   describe "validations" do
-    it "requires a supplier reference" do
-      product = build(:product, supplied_by: nil)
+    it "requires a supplier" do
+      product = build(:product, supplier: nil)
 
       expect(product).not_to be_valid
-      expect(product.errors[:supplied_by]).to be_present
+      expect(product.errors[:supplier]).to be_present
     end
   end
 end

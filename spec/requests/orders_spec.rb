@@ -5,14 +5,16 @@ RSpec.describe "Orders", type: :request do
   let(:company) { create(:company, :with_manager, manager: manager) }
   let(:customer) { create(:customer, company: company, name: "Sara Buyer") }
   let(:supplier) { create(:supplier, company: company) }
-  let(:product) { create(:product, supplier: supplier, title: "Bat", supplied_by: supplier.id) }
+  let(:product) { create(:product, supplier: supplier, title: "Bat") }
 
   before { sign_in manager }
 
   def order_params(overrides = {})
     {
       order: {
-        customer_list: customer.id,
+        customer_name: customer.name,
+        customer_email: customer.email,
+        customer_cnic: customer.cnic,
         invoice_no: 2001,
         invoice_date: Date.current,
         tax: 5,
@@ -24,7 +26,7 @@ RSpec.describe "Orders", type: :request do
   end
 
   it "lists orders and keeps a single New Order action" do
-    order = create(:order, :with_line_item, customer_list: customer.id, invoice_no: 111)
+    order = create(:order, :with_line_item, customer: customer, invoice_no: 111)
 
     get orders_path
 
@@ -41,19 +43,67 @@ RSpec.describe "Orders", type: :request do
     expect(response.body.scan("New Order").size).to eq(1)
   end
 
-  it "creates an order with line items" do
+  it "asks for customer details on the new order form" do
+    product
+
+    get new_order_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Customer")
+    expect(response.body).to include("CNIC")
+    expect(response.body).not_to include("Select a customer")
+  end
+
+  it "creates an order with line items and attaches the customer" do
     expect do
       post orders_path, params: order_params
     end.to change(Order, :count).by(1)
 
     order = Order.last
     expect(response).to redirect_to(order_path(order))
+    expect(order.customer_id).to eq(customer.id)
     expect(order.line_items.count).to eq(1)
     expect(order.line_items.first.product.to_s).to eq(product.id.to_s)
   end
 
+  it "creates a customer from the order form when the CNIC is new" do
+    product
+
+    expect do
+      post orders_path, params: {
+        order: {
+          customer_name: "New Buyer",
+          customer_email: "new.buyer@example.com",
+          customer_cnic: "3520299988877",
+          invoice_no: 2001,
+          invoice_date: Date.current,
+          tax: 5,
+          line_items_attributes: {
+            "0" => { product: product.id, price: 50, quantity: 2 }
+          }
+        }
+      }
+    end.to change(Customer, :count).by(1).and change(Order, :count).by(1)
+
+    order = Order.last
+    expect(order.customer.name).to eq("New Buyer")
+    expect(order.customer.email).to eq("new.buyer@example.com")
+    expect(order.customer.cnic).to eq("3520299988877")
+    expect(order.customer.company_id).to eq(company.id)
+  end
+
+  it "reuses an existing customer when the CNIC matches" do
+    expect do
+      post orders_path, params: order_params(customer_name: "Sara Buyer Updated")
+    end.to change(Order, :count).by(1)
+
+    expect(Customer.where(company: company, cnic: customer.cnic).count).to eq(1)
+    expect(Order.last.customer_id).to eq(customer.id)
+    expect(customer.reload.name).to eq("Sara Buyer Updated")
+  end
+
   it "shows order details" do
-    order = create(:order, :with_line_item, customer_list: customer.id)
+    order = create(:order, :with_line_item, customer: customer)
 
     get order_path(order)
 
@@ -64,16 +114,17 @@ RSpec.describe "Orders", type: :request do
   end
 
   it "updates an order" do
-    order = create(:order, :with_line_item, customer_list: customer.id, invoice_no: 111)
+    order = create(:order, :with_line_item, customer: customer, invoice_no: 111)
 
     patch order_path(order), params: order_params(invoice_no: 222)
 
     expect(response).to redirect_to(order_path(order))
     expect(order.reload.invoice_no).to eq(222)
+    expect(order.customer_id).to eq(customer.id)
   end
 
   it "deletes an order" do
-    order = create(:order, :with_line_item, customer_list: customer.id)
+    order = create(:order, :with_line_item, customer: customer)
 
     expect do
       delete order_path(order)

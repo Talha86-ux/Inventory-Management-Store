@@ -28,7 +28,7 @@
             <% @orders.each do |order| %>
               <tr>
                 <td>#<%= order.id %></td>
-                <td><%= customer_display_name(order.customer_list) %></td>
+                <td><%= customer_display_name(order) %></td>
                 <td><%= order.invoice_no.presence || "—" %></td>
                 <td><%= order.invoice_date.presence || "—" %></td>
                 <td><%= order.tax.present? ? "#{order.tax}%" : "—" %></td>
@@ -46,7 +46,7 @@
         </table>
       </div>
     <% else %>
-      <%= render "shared/empty_state", title: "No orders yet", message: "Create an order once customers and products are in place." %>
+      <%= render "shared/empty_state", title: "No orders yet", message: "Create an order and enter the customer details on the invoice." %>
     <% end %>
   </div>
 <% else %>

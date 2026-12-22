@@ -297,6 +297,16 @@ body.app-body {
   font-size: 0.85rem;
 }
 
+.form-section {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--ims-border);
+}
+
+.form-section h2 {
+  margin-bottom: 0.35rem;
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;

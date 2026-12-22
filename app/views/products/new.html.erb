@@ -7,13 +7,6 @@
     <%= link_to "Back", company_products_path(@company), class: "btn btn-outline-secondary" %>
   </div>
 
-  <% if @suppliers.blank? %>
-    <div class="notice-banner">
-      Add a supplier first so this product can be assigned.
-      <%= link_to "New Supplier", new_company_supplier_path(@company) %>
-    </div>
-  <% end %>
-
   <div class="form-panel">
     <%= render "form", product: @product %>
   </div>

@@ -61,6 +61,6 @@ class SuppliersController < ApplicationController
   end
 
   def supplier_params
-    params.require(:supplier).permit(:name, :cnic)
+    params.require(:supplier).permit(:name, :email, :cnic)
   end
 end

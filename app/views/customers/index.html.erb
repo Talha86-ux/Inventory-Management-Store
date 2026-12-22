@@ -15,6 +15,7 @@
         <thead>
           <tr>
             <th>Name</th>
+            <th>Email</th>
             <th>CNIC</th>
             <th class="text-end">Actions</th>
           </tr>
@@ -23,6 +24,7 @@
           <% @customers.each do |customer| %>
             <tr>
               <td><%= customer.name %></td>
+              <td><%= customer.email.presence || "—" %></td>
               <td><%= customer.cnic %></td>
               <td>
                 <div class="table-actions">
@@ -36,6 +38,6 @@
       </table>
     </div>
   <% else %>
-    <%= render "shared/empty_state", title: "No customers yet", message: "Add a customer before creating orders." %>
+    <%= render "shared/empty_state", title: "No customers yet", message: "Customers appear here when you create an order, or you can add one directly." %>
   <% end %>
 </div>

@@ -5,6 +5,10 @@
     <%= form.text_field :name, class: "form-control", required: true, autofocus: true %>
   </div>
   <div class="mb-3">
+    <%= form.label :email, class: "form-label" %>
+    <%= form.email_field :email, class: "form-control" %>
+  </div>
+  <div class="mb-3">
     <%= form.label :cnic, "CNIC", class: "form-label" %>
     <%= form.text_field :cnic, class: "form-control", required: true %>
   </div>
