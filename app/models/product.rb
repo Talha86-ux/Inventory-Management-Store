@@ -2,7 +2,6 @@ class Product < ApplicationRecord
   LOW_STOCK_THRESHOLD = 5
 
   belongs_to :supplier, optional: true
-  belongs_to :line_item, optional: true
 
   validates_presence_of :supplied_by
 

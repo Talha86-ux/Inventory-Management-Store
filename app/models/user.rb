@@ -34,8 +34,18 @@ class User < InventoryRecord
 
   def purge_avatar_if_requested
     return unless ActiveModel::Type::Boolean.new.cast(remove_avatar)
+    return unless avatar.attached?
 
-    avatar.purge if avatar.attached?
+    attempts = 0
+    begin
+      attempts += 1
+      avatar.purge
+    rescue Errno::EACCES, Errno::EPERM
+      raise if attempts >= 5
+
+      sleep 0.05 * attempts
+      retry
+    end
   end
 end
 
