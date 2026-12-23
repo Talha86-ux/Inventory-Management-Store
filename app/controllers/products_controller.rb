@@ -2,10 +2,15 @@ class ProductsController < ApplicationController
   include PartyAssignment
 
   before_action :set_company
+  before_action :require_company_manager, only: [:low_stock]
   before_action :set_product, only: [:edit, :update, :destroy]
 
   def index
     @products = Product.includes(:supplier).all
+  end
+
+  def low_stock
+    @products = @company.low_stock_products.includes(:supplier)
   end
 
   def show
@@ -51,6 +56,12 @@ class ProductsController < ApplicationController
 
   def set_company
     @company = Company.find(params[:company_id])
+  end
+
+  def require_company_manager
+    return if current_user.role == "Manager" && current_company == @company
+
+    redirect_to root_path, alert: "Only company managers can view low stock alerts."
   end
 
   def set_product

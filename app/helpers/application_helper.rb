@@ -74,13 +74,13 @@ module ApplicationHelper
     when :companies
       path == "/companies" || path.match?(%r{\A/companies/\d+(/edit)?\z})
     when :low_stock
-      path.start_with?("/low_stock")
+      path.match?(%r{\A/companies/\d+/products/low_stock\z})
     when :customers
       path.include?("/customers")
     when :suppliers
       path.include?("/suppliers")
     when :products
-      path.include?("/products")
+      path.include?("/products") && !path.end_with?("/products/low_stock")
     when :orders
       path.start_with?("/orders")
     when :profile

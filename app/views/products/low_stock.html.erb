@@ -1,7 +1,7 @@
 <div class="page-header">
   <div>
     <h1>Low Stock</h1>
-    <p>Products at or below <%= Product::LOW_STOCK_THRESHOLD %> units. Admins are emailed twice a day when any of these remain.</p>
+    <p>Products at or below <%= Product::LOW_STOCK_THRESHOLD %> units for <%= @company.name %>. Managers are emailed twice a day when any of these remain.</p>
   </div>
 </div>
 
@@ -14,7 +14,6 @@
             <th>Product</th>
             <th>Stock</th>
             <th>Supplier</th>
-            <th>Company</th>
           </tr>
         </thead>
         <tbody>
@@ -25,7 +24,6 @@
                 <span class="qty-pill is-low"><%= product.quantity %></span>
               </td>
               <td><%= product.supplier&.name.presence || "—" %></td>
-              <td><%= product.supplier&.company&.name.presence || "—" %></td>
             </tr>
           <% end %>
         </tbody>

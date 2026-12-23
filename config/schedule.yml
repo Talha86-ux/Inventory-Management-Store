@@ -2,4 +2,4 @@ low_stock_check:
   cron: "0 8,20 * * *"
   class: "LowStockCheckWorker"
   queue: default
-  description: "Check low-stock inventory twice a day and email admins"
+  description: "Check low-stock inventory twice a day and email company managers"

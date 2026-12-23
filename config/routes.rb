@@ -8,11 +8,12 @@ Rails.application.routes.draw do
   resources :companies do
     resources :customers
     resources :suppliers
-    resources :products
+    resources :products do
+      get :low_stock, on: :collection
+    end
   end
   resources :orders
   resources :line_items
-  get "low_stock", to: "low_stocks#index", as: :low_stock
 
   get 'users/new', to: 'users#new'
   post 'users/new', to: 'users#create'
