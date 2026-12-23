@@ -1,0 +1,28 @@
+<h1>Low stock alert</h1>
+<p>Hello <%= @admin.name.presence || @admin.email %>,</p>
+<p>
+  <%= @products.size %> <%= "item".pluralize(@products.size) %>
+  <%= @products.size == 1 ? "is" : "are" %>
+  at or below the low-stock threshold of <%= @threshold %>.
+</p>
+
+<table cellpadding="8" cellspacing="0" border="1" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr>
+      <th align="left">Product</th>
+      <th align="left">Stock</th>
+      <th align="left">Supplier</th>
+      <th align="left">Company</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @products.each do |product| %>
+      <tr>
+        <td><%= product.title %></td>
+        <td><%= product.quantity %></td>
+        <td><%= product.supplier&.name.presence || "—" %></td>
+        <td><%= product.supplier&.company&.name.presence || "—" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -12,6 +12,7 @@
             <li class="nav-item"><%= link_to "Employees", root_path, class: nav_link_class(:employees) %></li>
             <li class="nav-item"><%= link_to "Add Manager", users_new_path, class: nav_link_class(:add_manager) %></li>
             <li class="nav-item"><%= link_to "Companies", companies_path, class: nav_link_class(:companies) %></li>
+            <li class="nav-item"><%= link_to "Low Stock", low_stock_path, class: nav_link_class(:low_stock) %></li>
           <% else %>
             <% if current_company %>
               <li class="nav-item"><%= link_to "Customers", company_customers_path(current_company), class: nav_link_class(:customers) %></li>

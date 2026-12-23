@@ -11,6 +11,7 @@ RSpec.describe "Navbar", type: :request do
       expect(response.body).to include("Employees")
       expect(response.body).to include("Add Manager")
       expect(response.body).to include("Companies")
+      expect(response.body).to include("Low Stock")
       expect(response.body).not_to include(">New Company<")
       expect(response.body).to include("profile-menu")
       expect(response.body).to include("Edit Profile")

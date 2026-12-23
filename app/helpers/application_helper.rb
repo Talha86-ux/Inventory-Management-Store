@@ -73,6 +73,8 @@ module ApplicationHelper
       path.start_with?("/users/new")
     when :companies
       path == "/companies" || path.match?(%r{\A/companies/\d+(/edit)?\z})
+    when :low_stock
+      path.start_with?("/low_stock")
     when :customers
       path.include?("/customers")
     when :suppliers

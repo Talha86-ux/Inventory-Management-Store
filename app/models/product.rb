@@ -5,6 +5,8 @@ class Product < ApplicationRecord
 
   attr_accessor :supplier_name, :supplier_email, :supplier_cnic
 
+  scope :low_stock, -> { where("quantity <= ?", LOW_STOCK_THRESHOLD).order(:title) }
+
   def low_stock?
     quantity.to_i <= LOW_STOCK_THRESHOLD
   end

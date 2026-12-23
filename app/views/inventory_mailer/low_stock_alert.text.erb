@@ -1,0 +1,9 @@
+Low stock alert
+
+Hello <%= @admin.name.presence || @admin.email %>,
+
+<%= @products.size %> <%= "item".pluralize(@products.size) %> <%= @products.size == 1 ? "is" : "are" %> at or below the low-stock threshold of <%= @threshold %>.
+
+<% @products.each do |product| %>
+- <%= product.title %>: <%= product.quantity %> in stock (<%= product.supplier&.name.presence || "No supplier" %><%= ", #{product.supplier.company.name}" if product.supplier&.company&.name.present? %>)
+<% end %>
