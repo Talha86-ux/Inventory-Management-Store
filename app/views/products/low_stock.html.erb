@@ -23,7 +23,7 @@
               <td>
                 <span class="qty-pill is-low"><%= product.quantity %></span>
               </td>
-              <td><%= product.supplier&.name.presence || "—" %></td>
+              <td><%= supplier_link(product) %></td>
             </tr>
           <% end %>
         </tbody>

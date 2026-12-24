@@ -6,13 +6,15 @@ Rails.application.routes.draw do
   #
   root to: "users#index"
   resources :companies do
-    resources :customers
-    resources :suppliers
+    resources :customers, only: [:show, :edit, :update, :destroy], constraints: { id: /\d+/ }
+    resources :suppliers, only: [:show, :edit, :update, :destroy], constraints: { id: /\d+/ }
     resources :products do
       get :low_stock, on: :collection
     end
   end
-  resources :orders
+  resources :orders do
+    get :invoice, on: :member
+  end
   resources :line_items
 
   get 'users/new', to: 'users#new'

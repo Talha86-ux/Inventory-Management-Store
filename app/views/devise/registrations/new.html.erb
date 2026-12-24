@@ -7,29 +7,29 @@
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="mb-3">
-        <%= f.label :name, class: "form-label" %>
+        <%= required_label f, :name, "Name" %>
         <%= f.text_field :name, autofocus: true, class: "form-control", required: true %>
       </div>
       <div class="mb-3">
-        <%= f.label :email, class: "form-label" %>
+        <%= required_label f, :email, "Email" %>
         <%= f.email_field :email, autocomplete: "email", class: "form-control", required: true %>
       </div>
       <div class="mb-3">
-        <%= f.label :role, class: "form-label d-block" %>
+        <%= required_label f, :role, "Role", class: "d-block" %>
         <div class="form-check">
           <%= f.radio_button :role, "Admin", class: "form-check-input", checked: true %>
           <%= f.label :role_admin, "Admin", class: "form-check-label" %>
         </div>
       </div>
       <div class="mb-3">
-        <%= f.label :password, class: "form-label" %>
+        <%= required_label f, :password, "Password" %>
         <% if @minimum_password_length %>
           <div class="form-text-hint mb-1"><%= @minimum_password_length %> characters minimum</div>
         <% end %>
         <%= f.password_field :password, autocomplete: "new-password", class: "form-control", required: true %>
       </div>
       <div class="mb-3">
-        <%= f.label :password_confirmation, class: "form-label" %>
+        <%= required_label f, :password_confirmation, "Password confirmation" %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", required: true %>
       </div>
 

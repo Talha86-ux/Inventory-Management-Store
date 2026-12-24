@@ -28,6 +28,7 @@ RSpec.describe "Products", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Bat")
     expect(response.body).to include("Acme Supply")
+    expect(response.body).to include(company_supplier_path(company, supplier))
     expect(response.body).to include("is-low")
     expect(response.body.scan("New Product").size).to eq(1)
   end
@@ -45,6 +46,7 @@ RSpec.describe "Products", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Supplier")
     expect(response.body).to include("CNIC")
+    expect(response.body).to include("required-mark")
     expect(response.body).not_to include("Select a supplier")
   end
 

@@ -1,15 +1,15 @@
 <%= render "shared/errors", resource: company %>
 <%= form_with model: company, local: true do |f| %>
   <div class="mb-3">
-    <%= f.label :name, class: "form-label" %>
+    <%= required_label f, :name, "Name" %>
     <%= f.text_field :name, class: "form-control", required: true, autofocus: true %>
   </div>
   <div class="mb-3">
-    <%= f.label :business_domain, class: "form-label" %>
+    <%= required_label f, :business_domain, "Business domain" %>
     <%= f.select :business_domain, options_for_select(["Clothing", "Food", "Medicine", "Sports", "Electronics", "Furniture"], company.business_domain), { prompt: "Select a domain" }, class: "form-select", required: true %>
   </div>
   <div class="mb-3">
-    <%= f.label :assign_manager, "Assigned Manager", class: "form-label" %>
+    <%= required_label f, :assign_manager, "Assigned Manager" %>
     <%= f.collection_select :assign_manager, @managers, :id, :name, { prompt: "Select a manager" }, class: "form-select", required: true %>
   </div>
   <div class="form-actions">

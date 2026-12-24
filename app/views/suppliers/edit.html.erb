@@ -3,7 +3,7 @@
     <h1>Edit Supplier</h1>
     <p>Update supplier details for <%= @supplier.name %>.</p>
   </div>
-  <%= link_to "Back", company_suppliers_path(@company), class: "btn btn-outline-secondary" %>
+  <%= link_to "Back", company_supplier_path(@company, @supplier), class: "btn btn-outline-secondary" %>
 </div>
 
 <div class="form-panel">

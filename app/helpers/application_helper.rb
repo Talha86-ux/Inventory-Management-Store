@@ -19,6 +19,16 @@ module ApplicationHelper
     ["nav-link", ("active" if nav_section_active?(section))].compact.join(" ")
   end
 
+  def required_label(form, attribute, text = nil, options = {})
+    css = ["form-label", options[:class]].compact.join(" ")
+    form.label attribute, class: css do
+      safe_join([
+        text.presence || attribute.to_s.humanize,
+        content_tag(:abbr, "*", class: "required-mark", title: "Required")
+      ], " ")
+    end
+  end
+
   def flash_alert_class(type)
     case type.to_s
     when "notice", "success"
@@ -36,12 +46,18 @@ module ApplicationHelper
     User.find_by(id: manager_id)&.name || "Not assigned"
   end
 
-  def supplier_display_name(product)
-    product.supplier&.name.presence || "—"
+  def supplier_link(product)
+    supplier = product.supplier
+    return "—" if supplier.blank?
+
+    link_to supplier.name.presence || "Supplier", company_supplier_path(supplier.company_id, supplier)
   end
 
-  def customer_display_name(order)
-    order.customer&.name.presence || "—"
+  def customer_link(order)
+    customer = order.customer
+    return "—" if customer.blank?
+
+    link_to customer.name.presence || "Customer", company_customer_path(customer.company_id, customer)
   end
 
   def line_item_product_label(line_item)
@@ -49,6 +65,23 @@ module ApplicationHelper
     return "—" if ref.blank?
 
     Product.find_by(id: ref)&.title || ref.to_s
+  end
+
+  def currency_options
+    LineItem::CURRENCIES.map { |code| [LineItem::CURRENCY_LABELS[code], code] }
+  end
+
+  def currency_label(code)
+    LineItem::CURRENCY_LABELS[code.to_s] || code.to_s.presence || "—"
+  end
+
+  def format_money(amount, currency)
+    "#{number_with_precision(amount.to_d, precision: 2, delimiter: ",")} #{currency_label(currency)}"
+  end
+
+  def order_currency(order)
+    currencies = order.line_items.map(&:currency).compact.uniq
+    currencies.one? ? currencies.first : nil
   end
 
   def delete_button(path, name:)
@@ -75,14 +108,10 @@ module ApplicationHelper
       path == "/companies" || path.match?(%r{\A/companies/\d+(/edit)?\z})
     when :low_stock
       path.match?(%r{\A/companies/\d+/products/low_stock\z})
-    when :customers
-      path.include?("/customers")
-    when :suppliers
-      path.include?("/suppliers")
     when :products
-      path.include?("/products") && !path.end_with?("/products/low_stock")
+      (path.include?("/products") && !path.end_with?("/products/low_stock")) || path.include?("/suppliers")
     when :orders
-      path.start_with?("/orders")
+      path.start_with?("/orders") || path.include?("/customers")
     when :profile
       path.start_with?("/users/edit")
     when :sign_up

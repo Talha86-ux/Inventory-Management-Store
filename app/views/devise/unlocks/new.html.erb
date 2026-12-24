@@ -7,7 +7,7 @@
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="mb-3">
-        <%= f.label :email, class: "form-label" %>
+        <%= required_label f, :email, "Email" %>
         <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", required: true %>
       </div>
 

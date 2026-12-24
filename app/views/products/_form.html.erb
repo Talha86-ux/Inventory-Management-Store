@@ -1,15 +1,15 @@
 <%= render "shared/errors", resource: product %>
 <%= form_with model: product, url: (product.persisted? ? company_product_path(@company, product) : company_products_path(@company)), local: true do |f| %>
   <div class="mb-3">
-    <%= f.label :title, class: "form-label" %>
+    <%= required_label f, :title, "Title" %>
     <%= f.text_field :title, class: "form-control", required: true, autofocus: true %>
   </div>
   <div class="mb-3">
-    <%= f.label :description, class: "form-label" %>
+    <%= required_label f, :description, "Description" %>
     <%= f.text_area :description, class: "form-control", rows: 3, required: true %>
   </div>
   <div class="mb-3">
-    <%= f.label :quantity, "Stock Quantity", class: "form-label" %>
+    <%= required_label f, :quantity, "Stock Quantity" %>
     <%= f.number_field :quantity, min: 0, class: "form-control", required: true %>
   </div>
 
@@ -17,7 +17,7 @@
     <h2 class="h5">Supplier</h2>
     <p class="form-text-hint mb-3">Enter the supplier details for this stock. A matching CNIC reuses the existing supplier.</p>
     <div class="mb-3">
-      <%= f.label :supplier_name, "Name", class: "form-label" %>
+      <%= required_label f, :supplier_name, "Name" %>
       <%= f.text_field :supplier_name, class: "form-control", required: true %>
     </div>
     <div class="mb-3">
@@ -25,7 +25,7 @@
       <%= f.email_field :supplier_email, class: "form-control" %>
     </div>
     <div class="mb-3">
-      <%= f.label :supplier_cnic, "CNIC", class: "form-label" %>
+      <%= required_label f, :supplier_cnic, "CNIC" %>
       <%= f.text_field :supplier_cnic, class: "form-control", required: true %>
     </div>
   </div>

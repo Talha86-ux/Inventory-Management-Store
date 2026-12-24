@@ -8,14 +8,14 @@
       <%= f.hidden_field :reset_password_token %>
 
       <div class="mb-3">
-        <%= f.label :password, "New password", class: "form-label" %>
+        <%= required_label f, :password, "New password" %>
         <% if @minimum_password_length %>
           <div class="form-text-hint mb-1"><%= @minimum_password_length %> characters minimum</div>
         <% end %>
         <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-control", required: true %>
       </div>
       <div class="mb-3">
-        <%= f.label :password_confirmation, "Confirm new password", class: "form-label" %>
+        <%= required_label f, :password_confirmation, "Confirm new password" %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", required: true %>
       </div>
 

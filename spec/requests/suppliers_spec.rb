@@ -6,31 +6,20 @@ RSpec.describe "Suppliers", type: :request do
 
   before { sign_in manager }
 
-  it "lists suppliers and keeps a single New Supplier action" do
-    create(:supplier, company: company, name: "Acme Supply")
+  it "does not expose a standalone suppliers list" do
+    expect do
+      get "/companies/#{company.id}/suppliers"
+    end.to raise_error(ActionController::RoutingError)
+  end
 
-    get company_suppliers_path(company)
+  it "shows a supplier reached from products" do
+    supplier = create(:supplier, company: company, name: "Acme Supply")
+
+    get company_supplier_path(company, supplier)
 
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Acme Supply")
-    expect(response.body.scan("New Supplier").size).to eq(1)
-  end
-
-  it "shows an empty state without a duplicate New Supplier button" do
-    get company_suppliers_path(company)
-
-    expect(response.body).to include("No suppliers yet")
-    expect(response.body.scan("New Supplier").size).to eq(1)
-  end
-
-  it "creates a supplier" do
-    expect do
-      post company_suppliers_path(company), params: {
-        supplier: { name: "Acme Supply", email: "acme@example.com", cnic: "4210112345671" }
-      }
-    end.to change(Supplier, :count).by(1)
-
-    expect(response).to redirect_to(company_suppliers_path(company))
+    expect(response.body).to include(company_products_path(company))
   end
 
   it "updates a supplier" do
@@ -40,7 +29,7 @@ RSpec.describe "Suppliers", type: :request do
       supplier: { name: "New Supplier Name", email: supplier.email, cnic: supplier.cnic }
     }
 
-    expect(response).to redirect_to(company_suppliers_path(company))
+    expect(response).to redirect_to(company_supplier_path(company, supplier))
     expect(supplier.reload.name).to eq("New Supplier Name")
   end
 
@@ -51,6 +40,6 @@ RSpec.describe "Suppliers", type: :request do
       delete company_supplier_path(company, supplier)
     end.to change(Supplier, :count).by(-1)
 
-    expect(response).to redirect_to(company_suppliers_path(company))
+    expect(response).to redirect_to(company_products_path(company))
   end
 end

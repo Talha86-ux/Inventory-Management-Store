@@ -20,6 +20,8 @@ gem 'uglifier', '>= 1.3.0'
 # See https://github.com/rails/execjs#readme for more supported runtimes
 # gem 'mini_racer', platforms: :ruby
 gem "cocoon"
+gem "prawn", "~> 2.4"
+gem "prawn-table", "~> 0.2"
 gem 'jquery-rails'
 gem 'formtastic', '~> 4.0'
 # Use CoffeeScript for .coffee assets and views

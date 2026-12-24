@@ -3,7 +3,7 @@ class OrdersController < ApplicationController
 
   skip_before_action :verify_authenticity_token, only: [:create, :inquire_enterprise]
 
-  before_action :set_order, only: [:show, :edit, :update, :destroy]
+  before_action :set_order, only: [:show, :edit, :update, :destroy, :invoice]
   before_action :prepare_order_form, only: [:new, :create, :edit, :update]
 
   def index
@@ -11,6 +11,13 @@ class OrdersController < ApplicationController
   end
 
   def show
+  end
+
+  def invoice
+    send_data OrderInvoicePdf.new(@order).render,
+              filename: "invoice-#{@order.invoice_no}.pdf",
+              type: "application/pdf",
+              disposition: "inline"
   end
 
   def new
@@ -76,13 +83,12 @@ class OrdersController < ApplicationController
 
   def order_params
     params.require(:order).permit(
-      :invoice_no,
       :invoice_date,
       :tax,
       :customer_name,
       :customer_email,
       :customer_cnic,
-      line_items_attributes: [:price, :quantity, :total_price, :order_id, :product_id, :product, :id, :_destroy]
+      line_items_attributes: [:price, :currency, :quantity, :total_price, :order_id, :product_id, :product, :id, :_destroy]
     )
   end
 end

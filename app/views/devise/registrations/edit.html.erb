@@ -26,11 +26,11 @@
     </div>
 
     <div class="mb-3">
-      <%= f.label :name, class: "form-label" %>
+      <%= required_label f, :name, "Name" %>
       <%= f.text_field :name, autofocus: true, class: "form-control", required: true %>
     </div>
     <div class="mb-3">
-      <%= f.label :email, class: "form-label" %>
+      <%= required_label f, :email, "Email" %>
       <%= f.email_field :email, autocomplete: "email", class: "form-control", required: true %>
     </div>
 
@@ -51,7 +51,7 @@
       <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
     </div>
     <div class="mb-3">
-      <%= f.label :current_password, class: "form-label" %>
+      <%= required_label f, :current_password, "Current password" %>
       <div class="form-text-hint mb-1">Required to confirm your changes</div>
       <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control", required: true %>
     </div>

@@ -3,7 +3,7 @@
     <h1>Edit Customer</h1>
     <p>Update customer details for <%= @customer.name %>.</p>
   </div>
-  <%= link_to "Back", company_customers_path(@company), class: "btn btn-outline-secondary" %>
+  <%= link_to "Back", company_customer_path(@company, @customer), class: "btn btn-outline-secondary" %>
 </div>
 
 <div class="form-panel">

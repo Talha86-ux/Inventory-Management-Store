@@ -14,8 +14,6 @@
             <li class="nav-item"><%= link_to "Companies", companies_path, class: nav_link_class(:companies) %></li>
           <% else %>
             <% if current_company %>
-              <li class="nav-item"><%= link_to "Customers", company_customers_path(current_company), class: nav_link_class(:customers) %></li>
-              <li class="nav-item"><%= link_to "Suppliers", company_suppliers_path(current_company), class: nav_link_class(:suppliers) %></li>
               <li class="nav-item"><%= link_to "Products", company_products_path(current_company), class: nav_link_class(:products) %></li>
               <li class="nav-item"><%= link_to "Low Stock", low_stock_company_products_path(current_company), class: nav_link_class(:low_stock) %></li>
               <li class="nav-item"><%= link_to "Orders", orders_path, class: nav_link_class(:orders) %></li>

@@ -292,6 +292,12 @@ body.app-body {
   margin-bottom: 0.35rem;
 }
 
+.required-mark {
+  color: #c0392b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .form-text-hint {
   color: var(--ims-muted);
   font-size: 0.85rem;

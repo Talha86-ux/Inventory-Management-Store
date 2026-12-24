@@ -1,7 +1,7 @@
 <%= render "shared/errors", resource: customer %>
 <%= form_with model: [@company, customer], local: true do |form| %>
   <div class="mb-3">
-    <%= form.label :name, class: "form-label" %>
+    <%= required_label form, :name, "Name" %>
     <%= form.text_field :name, class: "form-control", required: true, autofocus: true %>
   </div>
   <div class="mb-3">
@@ -9,11 +9,11 @@
     <%= form.email_field :email, class: "form-control" %>
   </div>
   <div class="mb-3">
-    <%= form.label :cnic, "CNIC", class: "form-label" %>
+    <%= required_label form, :cnic, "CNIC" %>
     <%= form.text_field :cnic, class: "form-control", required: true %>
   </div>
   <div class="form-actions">
-    <%= form.submit customer.persisted? ? "Update Customer" : "Create Customer", class: "btn btn-info" %>
-    <%= link_to "Cancel", company_customers_path(@company), class: "btn btn-outline-secondary" %>
+    <%= form.submit "Update Customer", class: "btn btn-info" %>
+    <%= link_to "Cancel", company_customer_path(@company, customer), class: "btn btn-outline-secondary" %>
   </div>
 <% end %>

@@ -11,6 +11,7 @@ FactoryBot.define do
         order.line_items.create!(
           product: product.id.to_s,
           price: 25.5,
+          currency: "PKR",
           quantity: 2
         )
       end
