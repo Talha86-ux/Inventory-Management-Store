@@ -1,0 +1,35 @@
+<div class="page-header">
+  <div>
+    <h1>Low Stock</h1>
+    <p>Products at or below <%= Product::LOW_STOCK_THRESHOLD %> units for <%= @company.name %>. Managers are emailed twice a day when any of these remain.</p>
+  </div>
+</div>
+
+<div class="content-card">
+  <% if @products.any? %>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Stock</th>
+            <th>Supplier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @products.each do |product| %>
+            <tr>
+              <td><%= product.title %></td>
+              <td>
+                <span class="qty-pill is-low"><%= product.quantity %></span>
+              </td>
+              <td><%= supplier_link(product) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state", title: "No low stock items", message: "Every product is above the low-stock threshold." %>
+  <% end %>
+</div>

@@ -4,13 +4,17 @@
     <p>Supplier details</p>
   </div>
   <div class="page-actions">
-    <%= link_to "Back", company_suppliers_path(@company), class: "btn btn-outline-secondary" %>
+    <%= link_to "Back", company_products_path(@company), class: "btn btn-outline-secondary" %>
     <%= link_to "Edit", edit_company_supplier_path(@company, @supplier), class: "btn btn-info" %>
   </div>
 </div>
 
 <div class="detail-card">
   <div class="detail-grid">
+    <div class="detail-item">
+      <span>Email</span>
+      <strong><%= @supplier.email.presence || "—" %></strong>
+    </div>
     <div class="detail-item">
       <span>CNIC</span>
       <strong><%= @supplier.cnic %></strong>

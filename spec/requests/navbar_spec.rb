@@ -11,6 +11,7 @@ RSpec.describe "Navbar", type: :request do
       expect(response.body).to include("Employees")
       expect(response.body).to include("Add Manager")
       expect(response.body).to include("Companies")
+      expect(response.body).not_to include("Low Stock")
       expect(response.body).not_to include(">New Company<")
       expect(response.body).to include("profile-menu")
       expect(response.body).to include("Edit Profile")
@@ -27,12 +28,14 @@ RSpec.describe "Navbar", type: :request do
 
       get root_path
 
-      expect(response.body).to include("Customers")
-      expect(response.body).to include("Suppliers")
+      expect(response.body).not_to include(">Customers<")
+      expect(response.body).not_to include(">Suppliers<")
       expect(response.body).to include("Products")
+      expect(response.body).to include("Low Stock")
       expect(response.body).to include("Orders")
       expect(response.body).to include("Company Details")
-      expect(response.body).to include(company_customers_path(company))
+      expect(response.body).to include(company_products_path(company))
+      expect(response.body).to include(low_stock_company_products_path(company))
       expect(response.body).to include("profile-menu")
     end
 

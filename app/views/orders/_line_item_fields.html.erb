@@ -1,15 +1,19 @@
 <div class="nested-fields nested-item">
   <div class="row align-items-end">
-    <div class="col-md-5 mb-3 mb-md-0">
-      <%= f.label :product, "Product", class: "form-label" %>
-      <%= f.collection_select :product, @products, :id, :title, { prompt: "Select a product" }, class: "form-select", required: true %>
+    <div class="col-md-4 mb-3 mb-md-0">
+      <%= required_label f, :product, "Product" %>
+      <%= f.select :product, order_product_options(@products, @order), { prompt: "Select a product" }, class: "form-select", required: true %>
     </div>
-    <div class="col-md-3 mb-3 mb-md-0">
-      <%= f.label :price, class: "form-label" %>
+    <div class="col-md-2 mb-3 mb-md-0">
+      <%= required_label f, :price, "Price" %>
       <%= f.number_field :price, min: 0, step: 0.01, class: "form-control", required: true %>
     </div>
     <div class="col-md-2 mb-3 mb-md-0">
-      <%= f.label :quantity, class: "form-label" %>
+      <%= required_label f, :currency, "Currency" %>
+      <%= f.select :currency, currency_options, {}, class: "form-select", required: true %>
+    </div>
+    <div class="col-md-2 mb-3 mb-md-0">
+      <%= required_label f, :quantity, "Quantity" %>
       <%= f.number_field :quantity, min: 1, class: "form-control", required: true %>
     </div>
     <div class="col-md-2">

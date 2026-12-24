@@ -1,15 +1,19 @@
 <%= render "shared/errors", resource: supplier %>
 <%= form_with model: [@company, supplier], local: true do |form| %>
   <div class="mb-3">
-    <%= form.label :name, class: "form-label" %>
+    <%= required_label form, :name, "Name" %>
     <%= form.text_field :name, class: "form-control", required: true, autofocus: true %>
   </div>
   <div class="mb-3">
-    <%= form.label :cnic, "CNIC", class: "form-label" %>
+    <%= form.label :email, class: "form-label" %>
+    <%= form.email_field :email, class: "form-control" %>
+  </div>
+  <div class="mb-3">
+    <%= required_label form, :cnic, "CNIC" %>
     <%= form.text_field :cnic, class: "form-control", required: true %>
   </div>
   <div class="form-actions">
-    <%= form.submit supplier.persisted? ? "Update Supplier" : "Create Supplier", class: "btn btn-info" %>
-    <%= link_to "Cancel", company_suppliers_path(@company), class: "btn btn-outline-secondary" %>
+    <%= form.submit "Update Supplier", class: "btn btn-info" %>
+    <%= link_to "Cancel", company_supplier_path(@company, supplier), class: "btn btn-outline-secondary" %>
   </div>
 <% end %>

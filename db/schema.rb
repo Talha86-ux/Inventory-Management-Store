@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_03_21_193000) do
+ActiveRecord::Schema.define(version: 2026_12_24_184500) do
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -49,6 +49,8 @@ ActiveRecord::Schema.define(version: 2026_03_21_193000) do
     t.integer "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "email"
+    t.index ["company_id", "cnic"], name: "index_customers_on_company_id_and_cnic", unique: true
     t.index ["company_id"], name: "index_customers_on_company_id"
   end
 
@@ -61,6 +63,7 @@ ActiveRecord::Schema.define(version: 2026_03_21_193000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "order_id"
+    t.string "currency", default: "PKR", null: false
     t.index ["order_id"], name: "index_line_items_on_order_id"
     t.index ["products_id"], name: "index_line_items_on_products_id"
   end
@@ -76,6 +79,7 @@ ActiveRecord::Schema.define(version: 2026_03_21_193000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["invoice_no"], name: "index_orders_on_invoice_no", unique: true
   end
 
   create_table "products", force: :cascade do |t|
@@ -95,6 +99,8 @@ ActiveRecord::Schema.define(version: 2026_03_21_193000) do
     t.integer "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "email"
+    t.index ["company_id", "cnic"], name: "index_suppliers_on_company_id_and_cnic", unique: true
     t.index ["company_id"], name: "index_suppliers_on_company_id"
   end
 

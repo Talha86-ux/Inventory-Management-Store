@@ -11,15 +11,15 @@
   <%= form_with model: @user, url: edit_users_edit_path(id: @user.id), local: true, method: :patch do |f| %>
     <%= hidden_field_tag :id, @user.id %>
     <div class="mb-3">
-      <%= f.label :name, class: "form-label" %>
+      <%= required_label f, :name, "Name" %>
       <%= f.text_field :name, class: "form-control", required: true, autofocus: true %>
     </div>
     <div class="mb-3">
-      <%= f.label :email, class: "form-label" %>
+      <%= required_label f, :email, "Email" %>
       <%= f.email_field :email, autocomplete: "email", class: "form-control", required: true %>
     </div>
     <div class="mb-3">
-      <%= f.label :role, class: "form-label d-block" %>
+      <%= required_label f, :role, "Role", class: "d-block" %>
       <div class="form-check">
         <%= f.radio_button :role, "Manager", class: "form-check-input" %>
         <%= f.label :role_manager, "Manager", class: "form-check-label" %>

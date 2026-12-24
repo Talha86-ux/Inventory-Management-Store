@@ -15,12 +15,21 @@ RSpec.describe Product, type: :model do
     end
   end
 
+  describe ".low_stock" do
+    it "returns products at or below the threshold" do
+      low = create(:product, quantity: 5)
+      create(:product, quantity: 6)
+
+      expect(Product.low_stock).to contain_exactly(low)
+    end
+  end
+
   describe "validations" do
-    it "requires a supplier reference" do
-      product = build(:product, supplied_by: nil)
+    it "requires a supplier" do
+      product = build(:product, supplier: nil)
 
       expect(product).not_to be_valid
-      expect(product.errors[:supplied_by]).to be_present
+      expect(product.errors[:supplier]).to be_present
     end
   end
 end

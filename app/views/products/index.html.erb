@@ -30,7 +30,7 @@
                 <td>
                   <span class="qty-pill <%= "is-low" if product.low_stock? %>"><%= product.quantity %></span>
                 </td>
-                <td><%= supplier_display_name(product.supplied_by) %></td>
+                <td><%= supplier_link(product) %></td>
                 <td>
                   <div class="table-actions">
                     <%= link_to "Edit", edit_company_product_path(@company, product), class: "btn btn-sm btn-outline-secondary" %>

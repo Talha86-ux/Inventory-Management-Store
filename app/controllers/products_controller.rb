@@ -1,10 +1,16 @@
 class ProductsController < ApplicationController
+  include PartyAssignment
+
   before_action :set_company
+  before_action :require_company_manager, only: [:low_stock]
   before_action :set_product, only: [:edit, :update, :destroy]
-  before_action :set_suppliers, only: [:new, :create, :edit, :update]
 
   def index
-    @products = Product.all
+    @products = Product.includes(:supplier).all
+  end
+
+  def low_stock
+    @products = @company.low_stock_products.includes(:supplier)
   end
 
   def show
@@ -17,8 +23,9 @@ class ProductsController < ApplicationController
 
   def create
     @product = Product.new(product_params)
+    assign_product_supplier
 
-    if @product.save
+    if @product.errors.empty? && @product.save
       redirect_to company_products_path(@company), notice: "Product was successfully created."
     else
       render :new
@@ -26,10 +33,14 @@ class ProductsController < ApplicationController
   end
 
   def edit
+    @product.load_supplier_details
   end
 
   def update
-    if @product.update(product_params)
+    @product.assign_attributes(product_params)
+    assign_product_supplier
+
+    if @product.errors.empty? && @product.save
       redirect_to company_products_path(@company), notice: "Product was successfully updated."
     else
       render :edit
@@ -47,15 +58,36 @@ class ProductsController < ApplicationController
     @company = Company.find(params[:company_id])
   end
 
+  def require_company_manager
+    return if current_user.role == "Manager" && current_company == @company
+
+    redirect_to root_path, alert: "Only company managers can view low stock alerts."
+  end
+
   def set_product
     @product = Product.find(params[:id])
   end
 
-  def set_suppliers
-    @suppliers = @company.suppliers.order(:name)
+  def assign_product_supplier
+    assign_registered_party(
+      @product,
+      company: @company,
+      party_class: Supplier,
+      name: @product.supplier_name,
+      email: @product.supplier_email,
+      cnic: @product.supplier_cnic,
+      error_prefix: "supplier"
+    ) { |supplier| @product.supplier = supplier }
   end
 
   def product_params
-    params.require(:product).permit(:title, :description, :supplier_id, :quantity, :supplied_by)
+    params.require(:product).permit(
+      :title,
+      :description,
+      :quantity,
+      :supplier_name,
+      :supplier_email,
+      :supplier_cnic
+    )
   end
 end

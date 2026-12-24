@@ -292,9 +292,25 @@ body.app-body {
   margin-bottom: 0.35rem;
 }
 
+.required-mark {
+  color: #c0392b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .form-text-hint {
   color: var(--ims-muted);
   font-size: 0.85rem;
+}
+
+.form-section {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--ims-border);
+}
+
+.form-section h2 {
+  margin-bottom: 0.35rem;
 }
 
 .form-actions {

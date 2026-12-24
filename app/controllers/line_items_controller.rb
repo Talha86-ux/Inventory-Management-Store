@@ -30,7 +30,7 @@ class LineItemsController < ApplicationController
   end
   private
   def line_items_params
-    params.require(:line_item).permit(:supplier_id, :price, :quantity, :total_price, :product)
+    params.require(:line_item).permit(:supplier_id, :price, :currency, :quantity, :total_price, :product)
   end
   def action_params
     @product = LineItem.find(params[:id])
