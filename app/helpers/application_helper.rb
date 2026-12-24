@@ -67,6 +67,20 @@ module ApplicationHelper
     Product.find_by(id: ref)&.title || ref.to_s
   end
 
+  def order_product_options(products, order = nil)
+    reserved = Hash.new(0)
+    if order&.persisted?
+      order.line_items.each do |item|
+        reserved[item.product.to_s] += item.quantity.to_i
+      end
+    end
+
+    products.map do |product|
+      available = product.quantity.to_i + reserved[product.id.to_s].to_i
+      ["#{product.title} (#{available} available)", product.id]
+    end
+  end
+
   def currency_options
     LineItem::CURRENCIES.map { |code| [LineItem::CURRENCY_LABELS[code], code] }
   end

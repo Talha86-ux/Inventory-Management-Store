@@ -86,6 +86,21 @@ RSpec.describe "Orders", type: :request do
     expect(order.line_items.count).to eq(1)
     expect(order.line_items.first.product.to_s).to eq(product.id.to_s)
     expect(order.line_items.first.currency).to eq("USD")
+    expect(product.reload.quantity).to eq(8)
+  end
+
+  it "does not create an order when the requested quantity exceeds stock" do
+    gloves = create(:product, supplier: supplier, title: "Gloves", quantity: 2)
+
+    expect do
+      post orders_path, params: order_params.deep_merge(
+        order: { line_items_attributes: { "0" => { product: gloves.id, quantity: 10 } } }
+      )
+    end.not_to change(Order, :count)
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Gloves only has 2 in stock")
+    expect(gloves.reload.quantity).to eq(2)
   end
 
   it "creates a customer from the order form when the CNIC is new" do
@@ -155,14 +170,39 @@ RSpec.describe "Orders", type: :request do
 
   it "updates an order without changing the invoice number" do
     order = create(:order, :with_line_item, customer: customer, invoice_no: 111)
+    line_item = order.line_items.first
 
-    patch order_path(order), params: order_params(tax: 8, invoice_no: 222)
+    patch order_path(order), params: order_params(
+      tax: 8,
+      invoice_no: 222,
+      line_items_attributes: {
+        "0" => { id: line_item.id, product: line_item.product, price: 50, currency: "USD", quantity: 2 }
+      }
+    )
 
     expect(response).to redirect_to(order_path(order))
     expect(order.reload.invoice_no).to eq(111)
     expect(order.tax.to_d).to eq(8)
     expect(order.customer_id).to eq(customer.id)
     expect(order.line_items.first.currency).to eq("USD")
+  end
+
+  it "does not update an order when quantity exceeds remaining stock" do
+    order = create(:order, :with_line_item, customer: customer, invoice_no: 111)
+    line_item = order.line_items.first
+    ordered_product = Product.find(line_item.product)
+    ordered_product.update!(quantity: 0)
+
+    patch order_path(order), params: order_params(
+      line_items_attributes: {
+        "0" => { id: line_item.id, product: line_item.product, price: 50, currency: "PKR", quantity: 10 }
+      }
+    )
+
+    expect(response).to have_http_status(:ok)
+    expect(line_item.reload.quantity).to eq(2)
+    expect(ordered_product.reload.quantity).to eq(0)
+    expect(response.body).to include("#{ordered_product.title} only has 2 in stock")
   end
 
   it "does not create an order with an unsupported currency" do
@@ -178,10 +218,15 @@ RSpec.describe "Orders", type: :request do
   it "deletes an order" do
     order = create(:order, :with_line_item, customer: customer)
 
+    reserved_product = Product.find(order.line_items.first.product)
+    reserved_quantity = order.line_items.first.quantity
+    stock_before_delete = reserved_product.quantity
+
     expect do
       delete order_path(order)
     end.to change(Order, :count).by(-1)
 
     expect(response).to redirect_to(orders_path)
+    expect(reserved_product.reload.quantity).to eq(stock_before_delete + reserved_quantity)
   end
 end

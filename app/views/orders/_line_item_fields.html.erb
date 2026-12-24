@@ -2,7 +2,7 @@
   <div class="row align-items-end">
     <div class="col-md-4 mb-3 mb-md-0">
       <%= required_label f, :product, "Product" %>
-      <%= f.collection_select :product, @products, :id, :title, { prompt: "Select a product" }, class: "form-select", required: true %>
+      <%= f.select :product, order_product_options(@products, @order), { prompt: "Select a product" }, class: "form-select", required: true %>
     </div>
     <div class="col-md-2 mb-3 mb-md-0">
       <%= required_label f, :price, "Price" %>
